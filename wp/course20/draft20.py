@@ -16,7 +16,7 @@ headers={
     "Authorization":res.json()['token']
 }
 res1=requests.get(url=url2,headers=headers)
-print(res1)
+print(res1.json())
 # print(type(res1))
 #
 # print(type(res1['products']))

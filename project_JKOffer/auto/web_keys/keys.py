@@ -3,6 +3,8 @@ from time import sleep, time
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.common.exceptions import TimeoutException
 #验证码库
 import ddddocr
 import re
@@ -183,14 +185,16 @@ class WebKeys:
                 # ========== 3. 点击登录 ==========
                 self.click(By.XPATH, login_xpath)
 
-                # ========== 4. 等待2秒看是否登录成功 ==========
-                sleep(2)
-
-                # 判断是否登录成功
-                current_url = self.driver.current_url
-                if "login" not in current_url:
+                # ========== 4. 等待页面跳转（最多10秒，替代固定 sleep） ==========
+                try:
+                    WebDriverWait(self.driver, 5).until(
+                        lambda d: "login" not in d.current_url.lower()
+                        or "index" in d.current_url.lower()
+                    )
                     print(f"✅ 登录成功！共尝试{attempt + 1}次")
                     return True
+                except TimeoutException:
+                    pass
 
                 # ========== 5. 登录失败，刷新验证码重试 ==========
                 print(f"❌ 第{attempt + 1}次登录失败，验证码错误，正在刷新重试...")
@@ -242,7 +246,6 @@ if __name__ == "__main__":
      login_xpath="//button[@class='el-button btncls el-button--primary el-button--medium']"
 )
 
-     sleep(10)
 
 
 
