@@ -5,6 +5,7 @@ from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.common.exceptions import TimeoutException
+from selenium.webdriver.support import expected_conditions as EC
 #验证码库
 import ddddocr
 import re
@@ -24,23 +25,48 @@ class WebKeys:
                 driver=getattr(webdriver,type_.capitalize())
         except:
                 driver=webdriver.Chrome()
-        return driver
+        return driver 
 
     #访问url
     def open(self,url):
         self.driver.get(url)
 
-    #定位元素（将driver.find_element封装成locate方法，如果find_element方法出现问题，只需要改locate方法，提高维护效率）
-    def locator(self,by,value):
-        return self.driver.find_element(by,value)
+    #定位元素（元素存在等待）
+    def locator(self,by,value,timeout=10):
+        #presence_of_element_located识别的对象是元组，所以located((by,value))双重括号
+        return WebDriverWait(self.driver,timeout).until(EC.presence_of_element_located((by,value)))
 
-    #输入
-    def input(self,by,value,text):
-        self.locator(by,value).send_keys(text)
+    # 元素可视化等待
+    def wait_element_visible(self,by,value,timeout=10):
+        #visibility_of_element_located识别的对象是元组，所以located((by,value))双重括号
+        return WebDriverWait(self.driver,timeout).until(EC.visibility_of_element_located((by,value)))
+
+    #元素可视可点击等待
+    def wait_element_clickable(self,by,value,timeout=10):
+        # element_to_be_clickable识别的对象是元组，所以clickable((by,value))双重括号
+        return WebDriverWait(self.driver,timeout).until(EC.element_to_be_clickable((by,value)))
+
+    #判断页面是否跳转等待(url包含xxx)
+    def wait_url_contains(self,text,timeout=10):
+         return WebDriverWait(self.driver,timeout).until(EC.url_contains(text))
+
+    #输入（引用可视化等待机制，输入前自动清除输入框内容）
+    def input(self,by,value,text,clear=True,timeout=10):
+        ele=self.wait_element_visible(by,value,timeout)
+        if clear:
+            ele.clear()
+        ele.send_keys(text)
 
     #点击
-    def click(self,by,value):
-        self.locator(by, value).click()
+    def click(self,by,value,timeout=10):
+        ele=self.wait_element_clickable(by,value,timeout)
+        ele.click()
+
+    #获取用于断言的页面文本
+    def get_text(self,by,value,timeout=10):
+        ele=self.wait_element_visible(by,value,timeout)
+        return ele.text
+
 
     #关闭
     def quit(self):
@@ -50,14 +76,30 @@ class WebKeys:
     def wait(self,time_):
         sleep(int(time_))
 
-    #断言
-    def assert_text(self,expected,by,value):
-        reality=self.locator(by, value)
-        assert expected==reality,\
-        f'''
-        预期结果为{expected}，实际结果为{reality}
-        {expected}!={reality}
-        '''
+    #文本断言
+    def assert_text(self,expected,by,value,timeout=10):
+        reality=self.get_text(by,value,timeout)
+        assert expected==reality,(
+        f"预期结果为{expected}，实际结果为{reality}"
+        f" {expected}!={reality}"
+        )
+
+    #包含文本断言
+    def assert_text_contains(self, expected, by, value, timeout=10):
+        reality = self.get_text(by, value, timeout)
+        assert expected in reality, (
+            f"预期文本包含：{expected}，实际文本为：{reality}"
+        )
+
+    #清除方法
+    def clear(self, by, value, timeout=10):
+        ele = self.wait_element_visible(by, value, timeout)
+        ele.clear()
+
+    #获取属性方法
+    def get_attribute(self, by, value, attr_name, timeout=10):
+        ele = self.wait_element_visible(by, value, timeout)
+        return ele.get_attribute(attr_name)
 
     #个位数运算验证码
     def complete_verification(self, code_xpath, input_xpath, login_xpath, max_retry=5):

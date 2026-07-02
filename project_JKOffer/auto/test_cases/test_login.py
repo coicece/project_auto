@@ -8,18 +8,9 @@ from selenium.webdriver.common.by import By
 
 #冒烟测试登录功能
 class TestLogin:
-    @pytest.fixture
-    def driver(self):
-        #每个测试用例独立的浏览器实例
-        web = WebKeys('Chrome')
-        print("🔵开始创建浏览器...")
-        web.open('https://wbtest.jkoffer.com/')
-        print("🔵浏览器已打开，准备交给测试用例")
-        yield web
-        #以下为fixture后置
-        web.quit()
-        print("🔵浏览器已关闭")
+
     #冒烟测试登录功能
+    @pytest.mark.smoke
     #注意引用数据yaml文件中的open方法的相对路径是相对运行时路径的
     @pytest.mark.parametrize('data',yaml.safe_load(stream=open('./auto/test_data/login.yaml','r',encoding='utf-8')))
     def test_valid_login(self, driver,data):
