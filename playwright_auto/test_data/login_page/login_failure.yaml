@@ -1,0 +1,23 @@
+-
+  case_name: "错误账号密码登录失败"
+  username: "guohouyong"
+  password: "12345678"
+  expected_errors:
+    - "不存在"
+    - "密码不正确"
+
+-
+  case_name: "错误账号登录失败"
+  username: "guohouyong"
+  password: "123456"
+  expected_errors:
+    - "不存在"
+    - "密码不正确"
+
+-
+  case_name: "错误密码登录失败"
+  username: "jsh"
+  password: "12345678"
+  expected_errors:
+    - "不存在"
+    - "密码不正确"

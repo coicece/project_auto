@@ -1,0 +1,31 @@
+-
+  case_name: 正确账号密码登陆成功
+  username: jsh
+  password: 123456
+  expect: analysis
+
+#  accber:
+#    value: "//input[@placeholder='账号']"
+#    txt: 'guohouyong'
+#  pwd:
+#    value: "//input[@placeholder='密码']"
+#    txt: '123456@asd'
+#  code:
+#    value: "//div[@class='login-code']//img[@class='login-code-img']"
+#  code-input:
+#    value: "//input[@placeholder='验证码']"
+#  login-button:
+#    value: "//button[@class='el-button btncls el-button--primary el-button--medium']"
+#-
+#  accber:
+#    value: "//input[@placeholder='账号']"
+#    txt: 'zhangsan'
+#  pwd:
+#      value: "//input[@placeholder='密码']"
+#      txt: '123456@asd'
+#  code:
+#      value: "//div[@class='login-code']//img[@class='login-code-img']"
+#  code-input:
+#      value: "//input[@placeholder='验证码']"
+#  login-button:
+#      value: "//button[@class='el-button btncls el-button--primary el-button--medium']"

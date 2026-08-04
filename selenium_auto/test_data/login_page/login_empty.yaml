@@ -1,0 +1,19 @@
+-
+  case_name: "空账号密码校验"
+  username: ""
+  password: ""
+  expected_errors:
+    username: "请输入用户名"
+    password: "请输入密码"
+-
+  case_name: "空账号校验"
+  username: ""
+  password: 123456
+  expected_errors:
+    username: "请输入用户名"
+-
+  case_name: "空密码校验"
+  username: jsh
+  password: ""
+  expected_errors:
+    password: "请输入密码"

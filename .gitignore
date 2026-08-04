@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# IDE
+.idea/
+.vscode/
+
+# pytest/cache
+.pytest_cache/
+allure_data/
+allure-results/
+allure-report/
+
+# logs
+*.log
+
+# env
+.venv/
+venv/
+env/

@@ -1,0 +1,5 @@
+-
+  case_name: "正确账号密码登录成功"
+  username: "jsh"
+  password: "123456"
+  expect: "dashboard/analysis"
